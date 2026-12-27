@@ -1,0 +1,80 @@
+{
+  "name": "SiteSettings",
+  "type": "object",
+  "properties": {
+    "site_name": {
+      "type": "string",
+      "default": "DVX Store"
+    },
+    "slogan": {
+      "type": "string",
+      "default": "Seu mundo digital em um s\u00f3 lugar."
+    },
+    "logo_url": {
+      "type": "string"
+    },
+    "banner_url": {
+      "type": "string"
+    },
+    "primary_color": {
+      "type": "string"
+    },
+    "default_theme": {
+      "type": "string",
+      "enum": [
+        "abyss",
+        "ocean",
+        "crimson",
+        "aurora",
+        "flame",
+        "gold"
+      ],
+      "enumColors": [
+        "blue",
+        "blue",
+        "red",
+        "purple",
+        "yellow",
+        "yellow"
+      ],
+      "default": "abyss"
+    },
+    "announcements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "featured_categories": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "maintenance_mode": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "site_name"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

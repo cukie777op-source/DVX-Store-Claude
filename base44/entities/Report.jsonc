@@ -1,0 +1,78 @@
+{
+  "name": "Report",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "app_id": {
+      "type": "string"
+    },
+    "app_title": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "malware",
+        "broken_download",
+        "wrong_info",
+        "copyright",
+        "inappropriate",
+        "other"
+      ],
+      "enumColors": [
+        "red",
+        "yellow",
+        "yellow",
+        "purple",
+        "pink",
+        "gray"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "reporter_email": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "reviewing",
+        "resolved",
+        "dismissed"
+      ],
+      "enumColors": [
+        "red",
+        "yellow",
+        "green",
+        "gray"
+      ],
+      "default": "open"
+    }
+  },
+  "required": [
+    "app_id",
+    "reason"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

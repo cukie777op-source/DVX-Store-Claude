@@ -1,0 +1,49 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "username": {
+      "type": "string"
+    },
+    "display_name": {
+      "type": "string"
+    },
+    "bio": {
+      "type": "string"
+    },
+    "avatar_url": {
+      "type": "string"
+    },
+    "banner_url": {
+      "type": "string"
+    },
+    "selected_theme": {
+      "type": "string",
+      "enum": [
+        "abyss",
+        "ocean",
+        "crimson",
+        "aurora",
+        "flame",
+        "gold"
+      ]
+    },
+    "sound_enabled": {
+      "type": "boolean"
+    },
+    "reduced_effects": {
+      "type": "boolean"
+    },
+    "profile_visibility": {
+      "type": "string",
+      "enum": [
+        "public",
+        "private"
+      ],
+      "enumColors": [
+        "green",
+        "gray"
+      ]
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "name": "AppItem",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "string"
+    },
+    "short_description": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "icon_url": {
+      "type": "string"
+    },
+    "cover_url": {
+      "type": "string"
+    },
+    "screenshots": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "item_type": {
+      "type": "string",
+      "enum": [
+        "app",
+        "game"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "default": "app"
+    },
+    "category_id": {
+      "type": "string"
+    },
+    "developer": {
+      "type": "string"
+    },
+    "publisher_type": {
+      "type": "string",
+      "enum": [
+        "dvx",
+        "third_party"
+      ],
+      "enumColors": [
+        "blue",
+        "gray"
+      ],
+      "default": "third_party"
+    },
+    "current_version": {
+      "type": "string"
+    },
+    "operating_systems": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "minimum_requirements": {
+      "type": "string"
+    },
+    "compatibility": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "download_url": {
+      "type": "string"
+    },
+    "file_url": {
+      "type": "string"
+    },
+    "file_size": {
+      "type": "string"
+    },
+    "download_count": {
+      "type": "number",
+      "default": 0
+    },
+    "average_rating": {
+      "type": "number",
+      "default": 0
+    },
+    "rating_count": {
+      "type": "number",
+      "default": 0
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "published",
+        "draft"
+      ],
+      "enumColors": [
+        "green",
+        "gray"
+      ],
+      "default": "draft"
+    }
+  },
+  "required": [
+    "title",
+    "slug",
+    "item_type"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.status": "published"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
